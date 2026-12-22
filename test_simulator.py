@@ -116,10 +116,10 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(search_size(Config()), 11110)
         self.assertEqual(list(islice(guesses(Config()), 12)), list("0123456789") + ["00", "01"])
 
-    def test_word_number_generates_luna123_without_target_in_seeds(self):
-        config = Config(method="word_number", custom_words=("luna",), suffix_digits=3)
-        result = self.run_case("luna123", config)
-        self.assertEqual((result.status, result.attempts, result.candidate), ("found", 235, "luna123"))
+    def test_word_number_generates_ruhi123_without_target_in_seeds(self):
+        config = Config(method="word_number", custom_words=("ruhi",), suffix_digits=3)
+        result = self.run_case("ruhi123", config)
+        self.assertEqual((result.status, result.attempts, result.candidate), ("found", 235, "ruhi123"))
         self.assertEqual(search_size(config), 1111)
 
     def test_custom_dictionary_unicode_and_deduplication(self):
@@ -131,7 +131,7 @@ class EngineTests(unittest.TestCase):
     def test_extra_alphabets_and_longer_length_remain_bounded(self):
         for charset, target in (("Letters + digits", "A"), ("Letters, digits + symbols", "!")):
             self.assertEqual(self.run_case(target, Config(charset=charset)).status, "found")
-        result = self.run_case("luna123", Config(charset="Digits + lowercase", max_length=7, max_attempts=100))
+        result = self.run_case("ruhi123", Config(charset="Digits + lowercase", max_length=7, max_attempts=100))
         self.assertEqual((result.reason, result.attempts), ("attempt_limit", 100))
 
     def test_hybrid_and_custom_word_validation(self):
@@ -141,7 +141,7 @@ class EngineTests(unittest.TestCase):
                 Config(**kwargs).validate()
 
     def test_hybrid_respects_attempt_budget(self):
-        result = self.run_case("luna123", Config(method="word_number", custom_words=("luna",), max_attempts=10))
+        result = self.run_case("ruhi123", Config(method="word_number", custom_words=("ruhi",), max_attempts=10))
         self.assertEqual((result.reason, result.attempts), ("attempt_limit", 10))
 
 
@@ -199,7 +199,7 @@ class HttpTests(unittest.TestCase):
     def test_all_three_real_searches_through_http(self):
         for payload, expected in (({"password":"1234"}, 2345),
                                   ({"password":"hello123", "method":"dictionary"}, 18),
-                                  ({"password":"luna123", "method":"word_number", "custom_words":["luna"]}, 235)):
+                                  ({"password":"ruhi123", "method":"word_number", "custom_words":["ruhi"]}, 235)):
             with self.subTest(payload=payload):
                 self.server.session.reset()
                 self.assertEqual(self.request("POST", "/api/start", payload)[0], 200)

@@ -4,7 +4,7 @@
   let token = '', alphabets = {}, dictionary = [], method = 'brute_force';
   let active = false, connected = false, changing = false, epoch = 0, finishedKey = '', toastTimer;
   const titles = {ready:'Ready when you are.',running:'Putting guesses to work.',found:'Found. An exact match.',not_found:'Not found in this search.',stopped:'Stopped by you.',error:'The experiment was interrupted.'};
-  const help = {brute_force:'Generates candidates from your selected alphabet, shortest first.',dictionary:'Tests 64 built-in entries followed by your custom words. Duplicates are removed.',word_number:'Tests your base words, then appends numeric combinations. For example: luna + 123.'};
+  const help = {brute_force:'Generates candidates from your selected alphabet, shortest first.',dictionary:'Tests 64 built-in entries followed by your custom words. Duplicates are removed.',word_number:'Tests your base words, then appends numeric combinations. For example: ruhi + 123.'};
   const number = value => Number(value).toLocaleString('en-US');
   function toast(message) { clearTimeout(toastTimer); $('toast').textContent = message; $('toast').hidden = false; toastTimer = setTimeout(() => {$('toast').hidden = true;}, 3500); }
   function setError(message = '') { $('form-error').textContent = message; $('form-error').hidden = !message; }
@@ -39,7 +39,7 @@
     } else if (method === 'dictionary') count = BigInt(new Set([...dictionary,...custom]).size);
     else {
       const digits = Number($('suffix-digits').value);
-      if (!custom.length) warning = 'Add a base word below to guide the search. Try luna for the example.';
+      if (!custom.length) warning = 'Add a base word below to guide the search. Try ruhi for the example.';
       else if (Number.isInteger(digits) && digits >= 1 && digits <= 6) {
         let suffixes = 1n; for(let size = 1; size <= digits; size++) suffixes += 10n ** BigInt(size);
         count = BigInt(custom.length) * suffixes;
@@ -104,7 +104,7 @@
     await reset(); page('lab');
     if (name === 'numeric') { $('password').value = '1234'; $('example-note').textContent = 'Example loaded: a four-digit password.'; }
     if (name === 'dictionary') { selectMethod('dictionary'); $('password').value = 'hello123'; $('example-note').textContent = 'Example loaded: entry 18 in the built-in dictionary.'; }
-    if (name === 'hybrid') { selectMethod('word_number'); $('password').value = 'luna123'; $('custom-words').value = 'luna'; $('example-note').textContent = 'Example loaded: base word luna, with numeric endings.'; }
+    if (name === 'hybrid') { selectMethod('word_number'); $('password').value = 'ruhi123'; $('custom-words').value = 'ruhi'; $('example-note').textContent = 'Example loaded: base word ruhi, with numeric endings.'; }
     preview();
   }
   $('experiment').addEventListener('submit', async event => {

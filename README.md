@@ -20,7 +20,7 @@ Use the Quick scenarios in the sidebar, then click Run simulation:
 
 - **1234 / Numeric**: Brute force with digits, maximum length 4. Found in exactly 2,345 comparisons.
 - **hello123 / Dictionary**: The 18th built-in dictionary entry. Found in 18 comparisons.
-- **luna123 / Word + number**: The separate base-word field contains `luna`; numeric suffix length is 3. Generates `luna`, `luna0`, ..., `luna00`, ..., `luna123`. Found in 235 comparisons. The target is never automatically added to the guesses.
+- **ruhi123 / Word + number**: The separate base-word field contains `ruhi`; numeric suffix length is 3. Generates `ruhi`, `ruhi0`, ..., `ruhi00`, ..., `ruhi123`. Found in 235 comparisons. The target is never automatically added to the guesses.
 
 The Show button reveals the test password. Stop cancels the worker. Reset and Clear session cancel the current worker and clear current inputs and results.
 
