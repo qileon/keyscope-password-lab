@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local password learning lab with real Python guessing, clear limits, and live results.">
+  <title>Keyscope | Password Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d95b35'/%3E%3Ctext x='17' y='46' font-family='Arial' font-size='43' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="simulator.css">
+  <script src="simulator.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#lab" aria-label="Keyscope home"><span class="brand-mark">K</span>keyscope<span class="brand-dot">.</span></a>
+    <div class="workspace-label">YOUR SECURITY WORKBENCH</div>
+    <nav aria-label="Workbench">
+      <button class="nav-item active" data-page="lab" aria-current="page"><span class="nav-icon">◈</span>Password lab<span class="nav-arrow">↗</span></button>
+      <button class="nav-item" data-page="learn"><span class="nav-icon">⌘</span>How it works<span class="nav-arrow">↗</span></button>
+    </nav>
+    <div class="scenario-nav"><div class="workspace-label">QUICK SCENARIOS</div><button data-example="numeric"><span class="scenario-symbol">01</span><span>1234<small>Numeric search</small></span><span>↗</span></button><button data-example="dictionary"><span class="scenario-symbol">02</span><span>hello123<small>Dictionary search</small></span><span>↗</span></button><button data-example="hybrid"><span class="scenario-symbol">03</span><span>luna123<small>Word + number</small></span><span>↗</span></button></div>
+    <div class="sidebar-note"><span class="tiny-label">A LITTLE KNOWLEDGE. A BETTER LOCK.</span><p>Explore how passwords work.<br>Build better habits.</p><div class="line-art" aria-hidden="true"><div class="lock-loop"></div><div class="lock-body">✳</div><span class="spark one">+</span><span class="spark two">+</span></div></div>
+    <div class="local-status"><span class="status-dot"></span><span id="connection-label">Connecting locally</span><span class="version">v3.0</span></div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumb">Workbench <span>/</span><b id="breadcrumb">Password lab</b></div><button class="text-button" id="clear-session">↻ Clear session</button></header>
+    <div class="main-content">
+      <section id="lab-page" aria-labelledby="lab-title">
+        <div class="page-heading"><div><div class="eyebrow">01 / EXPERIMENT</div><h1 id="lab-title">Small guesses. Big lessons.</h1><p>Watch real guesses turn into real results. One comparison at a time.</p></div><span class="badge"><span class="status-dot"></span>Runs on your device</span></div>
+        <div class="lab-layout">
+          <div class="card configuration"><div class="card-top"><h2>Set up your experiment</h2><span class="small-pill">LOCAL PASSWORD LAB</span></div><p class="muted">Start with an example, or make your own challenge.</p>
+            <form id="experiment" autocomplete="off">
+              <fieldset id="settings"><legend class="sr-only">Simulation settings</legend>
+                <label class="field-label" for="password">Test password</label>
+                <div class="password-field"><input id="password" name="password" type="password" value="1234" maxlength="128" spellcheck="false" autocapitalize="none" required><button type="button" id="toggle-password" aria-label="Show password">Show</button></div>
+                <div class="input-note"><span id="example-note">Example loaded: a four-digit password.</span><span id="password-length">4 characters</span></div>
+                <div class="method-picker" role="group" aria-label="Attack method"><button type="button" data-method="brute_force" class="method selected" aria-pressed="true"><span>01</span><b>Brute force</b><small>Try combinations</small></button><button type="button" data-method="dictionary" class="method" aria-pressed="false"><span>02</span><b>Dictionary</b><small>Try a word list</small></button><button type="button" data-method="word_number" class="method" aria-pressed="false"><span>03</span><b>Word + number</b><small>Expand base words</small></button></div>
+                <p id="method-help" class="method-help">Generates candidates from your selected alphabet, shortest first.</p>
+                <div id="brute-options" class="settings-row"><div><label class="field-label" for="charset">Character set</label><select id="charset"><option>Digits (0–9)</option><option>Lowercase (a–z)</option><option>Digits + lowercase</option><option>Letters + digits</option><option>Letters, digits + symbols</option></select></div><div><label class="field-label" for="max-length">Maximum length</label><input id="max-length" type="number" value="4" min="1" max="12" required></div></div>
+                <div id="word-options" hidden><label class="field-label" for="custom-words">Your words <span class="label-hint">One per line, up to 200</span></label><textarea id="custom-words" rows="3" placeholder="For example: luna" spellcheck="false"></textarea><div id="suffix-option" class="suffix-row" hidden><label class="field-label" for="suffix-digits">Maximum numeric suffix length</label><input id="suffix-digits" type="number" value="3" min="1" max="6"></div><p class="input-note">Separate words guide the search. The target is never added automatically.</p></div>
+                <div class="settings-row limits"><div><label class="field-label" for="max-attempts">Maximum attempts</label><input id="max-attempts" type="number" value="100000" min="1" max="1000000" required></div><div><label class="field-label" for="max-seconds">Time limit <span class="label-hint">seconds</span></label><input id="max-seconds" type="number" value="10" min="0.05" max="60" step="0.05" required></div></div>
+              </fieldset>
+              <div class="scope-preview" id="scope-preview"><span aria-hidden="true">i</span><p id="scope-note">11,110 possible candidates within the selected search space.</p></div>
+              <p id="form-error" class="form-error" role="alert" hidden></p>
+              <div class="run-actions"><button class="primary-button" type="submit" id="run">Run simulation <span>→</span></button><button class="secondary-button" id="stop" type="button" disabled>Stop</button><button class="text-button" type="button" id="reset">Reset</button></div>
+            </form>
+            <div class="configuration-foot"><span>⌁ Inputs stay on this computer</span><span>Python engine <span class="status-dot"></span></span></div>
+          </div>
+          <div class="live-column">
+            <div class="live-console"><div class="console-top"><span><i class="status-dot"></i> LIVE EXPERIMENT</span><span id="status-chip">READY</span></div><h2 id="result-title">Ready when you are.</h2><p class="console-intro" id="result-message">Choose a test password and run your first experiment.</p><div class="candidate-box"><span class="console-label">LAST CANDIDATE ACTUALLY TESTED</span><div id="candidate" class="live-candidate">····</div></div><div class="demo-track" role="progressbar" aria-label="Attempt budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div id="progress-fill"></div></div><div class="console-foot"><span id="progress-note">No search started</span><span id="progress-percent">0%</span></div><div class="result-notice" id="result-notice" hidden></div></div>
+            <div class="card statistics"><div><span class="stat-icon">↗</span><div><span class="stat-label">ATTEMPTS EXECUTED</span><strong id="attempts">0</strong></div></div><div><span class="stat-icon">◷</span><div><span class="stat-label">ELAPSED TIME</span><strong><span id="elapsed">0.000</span><small> s</small></strong></div></div><div><span class="stat-icon">ϟ</span><div><span class="stat-label">AVERAGE ATTEMPTS / SECOND</span><strong id="rate">0</strong></div></div></div>
+          </div>
+        </div>
+        <div class="bottom-grid"><article class="lesson-card"><span class="lesson-icon">⌘</span><div><span class="eyebrow">TRY A MORE PERSONAL EXAMPLE</span><h3>Meet words halfway.</h3><p>Give the search a base word, then watch it generate numeric endings.</p><button class="inline-button orange" data-example="hybrid">Try luna + numbers <span>→</span></button></div></article><article class="method-card"><h3>A result with context.</h3><p>A failed search never proves a password is secure. It only describes the candidates tested within this experiment's limits.</p><button class="inline-button" data-goto="learn">Understand the methods ↗</button></article></div>
+      </section>
+      <section id="learn-page" hidden aria-labelledby="learn-title"><div class="page-heading"><div><div class="eyebrow">02 / UNDERSTAND</div><h1 id="learn-title">One comparison at a time.</h1><p>A small experiment that makes the mechanics visible.</p></div></div><div class="learn-grid"><article class="card learning"><span class="eyebrow">01 / BRUTE FORCE</span><h2>Build every combination.</h2><p>The engine generates candidates from the selected alphabet, shortest first. With digits, it starts at 0 through 9, then 00 through 99, then longer candidates.</p><div class="code-sample">0 → 1 → ... → 9 → 00 → 01 → ...</div><p>With the default settings, 1234 is found after exactly 2,345 comparisons. Larger alphabets and longer passwords create much larger spaces.</p><button class="inline-button orange" data-example="numeric">Load numeric example →</button></article><article class="card learning"><span class="eyebrow">02 / DICTIONARY</span><h2>Start with a word list.</h2><p>The engine tests 64 built-in common passwords, followed by your custom entries. Duplicate entries are removed. Spaces, uppercase, symbols, and Unicode are supported.</p><div class="code-sample">123456 → password → ... → hello123</div><p>hello123 is the 18th entry. A password that is absent from the list will not be found by this method.</p><button class="inline-button orange" data-example="dictionary">Load dictionary example →</button></article><article class="card learning"><span class="eyebrow">03 / WORD + NUMBER</span><h2>A little prior knowledge.</h2><p>Provide a base word separately from the target. The engine tests it alone, then appends all numeric suffixes up to the chosen length.</p><div class="code-sample">luna → luna0 → ... → luna123</div><p>Base word luna and suffix length 3 produce 1,111 candidates. luna123 is found at comparison 235. The target is never secretly copied into the guesses.</p><button class="inline-button orange" data-example="hybrid">Load word + number example →</button></article><article class="card learning"><span class="eyebrow">04 / THE CODE</span><h2>Simple parts. Honest results.</h2><p><b>engine.py</b> generates and compares candidates. <b>app.py</b> runs a local Python worker. This browser page polls progress every 100 milliseconds.</p><p>Each counted attempt is an executed comparison. Stop requests cancellation. Reset cancels the worker and clears the current inputs and results.</p><p>Defaults are 10 seconds, 100,000 attempts, and length 4. No unsuccessful result establishes security. This teaches guessing order, not real password hashing costs.</p></article></div></section>
+      <footer><span>KEYSCOPE <b>/</b> A password learning lab</span><span>Private inputs. Practical understanding.</span></footer>
+    </div>
+  </main>
+  <div id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

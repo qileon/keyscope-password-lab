@@ -1,0 +1,14 @@
+services:
+  keyscope:
+    build: .
+    ports:
+      - "127.0.0.1:${KEYSCOPE_PORT:-8765}:${KEYSCOPE_PORT:-8765}"
+    command: ["python", "app.py", "--no-browser", "--host", "0.0.0.0", "--port", "${KEYSCOPE_PORT:-8765}"]
+    init: true
+    read_only: true
+    cpus: 1.0
+    mem_limit: 128m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
