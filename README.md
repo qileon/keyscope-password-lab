@@ -2,6 +2,8 @@
 
 A Python password-guessing simulator with a polished browser interface based on the original Keyscope design. Python executes every comparison. HTML, CSS, and JavaScript provide the interface. Tkinter and pip packages are not required.
 
+![Keyscope password lab with the numeric example loaded](docs/screenshot.png)
+
 ## Start
 
 Use Python 3.10 or newer. Open a terminal in this folder and run:
